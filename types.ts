@@ -9,7 +9,8 @@ export enum PromptCategory {
   SOCIAL_MEDIA = 'SOCIAL_MEDIA', // Formerly DOUBAO (Copywriting)
   ANALYSIS = 'ANALYSIS',       // Formerly GEMINI_PRO (Complex Analysis)
   LOGO_DESIGN = 'LOGO_DESIGN', // New: Logo & Icons
-  UI_DESIGN = 'UI_DESIGN'      // New: UI/UX Interface
+  UI_DESIGN = 'UI_DESIGN',      // New: UI/UX Interface
+  IMAGE_EDIT = 'IMAGE_EDIT'    // New: Nano Banana Image Editing
 }
 
 export enum ModelProvider {
@@ -48,6 +49,7 @@ export interface PromptResult {
   optimizedPrompt: string;
   negativePrompt?: string; // Primarily for Image Gen
   lyrics?: string;         // For Music Gen
+  generatedImage?: string; // For Image Editing (Base64)
   explanation: string;
   tips: string[];
 }
@@ -56,4 +58,16 @@ export interface QuotaStats {
   rpm: number; // Requests per minute
   rpd: number; // Requests per day
   lastRequestTime: number;
+}
+
+export interface HistoryItem {
+  id: string;
+  timestamp: number;
+  input: string;
+  result: PromptResult;
+  category: PromptCategory;
+  provider: ModelProvider;
+  modelId: string;
+  tone?: string;
+  imageInput?: string; // Base64 of input image for editing
 }

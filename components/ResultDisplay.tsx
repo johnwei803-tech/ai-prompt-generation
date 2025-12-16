@@ -1,6 +1,6 @@
 
 import React, { useState } from 'react';
-import { Copy, Check, AlertCircle, Info, Lightbulb, Sparkles, Terminal, Hourglass, ExternalLink, Music } from 'lucide-react';
+import { Copy, Check, AlertCircle, Info, Lightbulb, Sparkles, Terminal, Hourglass, ExternalLink, Music, Download } from 'lucide-react';
 import { PromptResult, PromptCategory, ModelProvider } from '../types';
 
 interface ResultDisplayProps {
@@ -155,6 +155,31 @@ export const ResultDisplay: React.FC<ResultDisplayProps> = ({ result, loading, e
 
   return (
     <div className="space-y-6 animate-fade-in">
+      
+      {/* Generated Image Display (For Image Edit) */}
+      {result.generatedImage && (
+        <div className="group relative bg-slate-900/60 backdrop-blur-xl rounded-3xl border border-white/10 p-1 shadow-2xl overflow-hidden">
+           <div className="px-6 py-4 border-b border-white/5 flex items-center justify-between">
+            <div className="flex items-center gap-2">
+              <div className="p-1.5 bg-indigo-500/20 rounded-lg">
+                <Sparkles className="w-4 h-4 text-indigo-400" />
+              </div>
+              <h3 className="text-slate-200 font-medium text-sm">编辑结果 (Edited Result)</h3>
+            </div>
+            <a 
+              href={result.generatedImage} 
+              download="edited-image.png"
+              className="flex items-center gap-2 px-4 py-1.5 bg-white/5 border border-white/10 text-slate-300 hover:bg-white/10 hover:border-white/20 text-xs font-medium rounded-full transition-all"
+            >
+              <Download className="w-3 h-3" /> 下载图片
+            </a>
+          </div>
+          <div className="p-6 flex justify-center bg-black/30">
+             <img src={result.generatedImage} alt="Edited Result" className="max-h-[500px] rounded-lg shadow-2xl" />
+          </div>
+        </div>
+      )}
+
       {/* Main Prompt Card */}
       <div className="group relative bg-slate-900/60 backdrop-blur-xl rounded-3xl border border-white/10 p-1 shadow-2xl">
         {/* Glass Header inside the card */}
